@@ -28,3 +28,5 @@ To reset the IMU, use the `resetIMU()` function. This will set the current headi
 ```
 drive.resetIMU();
 ```
+
+An in-depth explanation can be found [here](https://gm0.org/en/latest/docs/software/tutorials/mecanum-drive.html)
