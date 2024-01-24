@@ -40,6 +40,10 @@ double posRadians = sdc.getPositionRadians();
 double pos = sdc.getPosition();
 ```
 
+## Servo Speed Controller
+
+Not implemented yet
+
 ## How It Works
 
 The servo degree controller works primarily by using a range and a min-max value to calculate the proper servo position.<br />
