@@ -41,8 +41,22 @@ double pos = sdc.getPosition();
 ```
 
 ## Servo Speed Controller
-
+### Initialization
 Not implemented yet
+
+To initialize:
+```
+ServoSpeedController ssc = ServoSpeedController(Servo servo);
+ServoSpeedController sscAxon = ServoSpeedController(AxonServo servo);
+```
+
+To set the speed:
+```
+ssc.setSpeed(double speed);
+```
+The speed isn't in uniform units
+
+### Usage
 
 ## How It Works
 
