@@ -57,7 +57,20 @@ ssc.setSpeed(double speed);
 The speed isn't in uniform units
 
 ### Usage
+There are multiple ways of turning the servo with speed:
+```
+ssc.setPositionWithSpeed(double position);
+ssc.setPositionWithSpeed(double position, double speed);
+```
+These functions will get the servo to the desired position before ending. This means that this function takes up time.
 
+If you want to use this in a loop (e.g. TeleOp):
+```
+ssc.setTargetPos(double pos);
+//in loop:
+ssc.loopEvery();
+```
+Instead of waiting for the servo to get to the right position, this will combine the servo instructions with the loop. 
 ## How It Works
 
 The servo degree controller works primarily by using a range and a min-max value to calculate the proper servo position.<br />
@@ -68,3 +81,13 @@ $targetPosition/range$ <br />
 Now we add out minimum value to it <br />
 
 $targetPosition/range + min$
+
+
+The servo speed controller works by calculating how much the servo needs to loop and how many loops there need to be to get the servo to the position with a set speed.     
+      
+$error = currentPosition - targetPosition$     
+$delta = speed / 1000$   
+$loops = error / delta$
+
+repeat $loops$ times:     
+&emsp; servo.setPosition( servo.getPosition() - $delta$ )
